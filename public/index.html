@@ -59,11 +59,6 @@
           <button class="btn btn--primary btn--block" type="submit" id="loginBtn">Sign in as borrower</button>
         </form>
 
-        <div class="demo" id="demo">
-          <p><b>Demo accounts</b> — click to fill in</p>
-          <button type="button" data-fill="borrower" data-u="M001" data-p="reader123">Borrower · <span class="mono">M001</span> / <span class="mono">reader123</span></button>
-          <button type="button" data-fill="librarian" data-u="librarian" data-p="library123">Librarian · <span class="mono">librarian</span> / <span class="mono">library123</span></button>
-        </div>
       </div>
     </section>
   </main>
@@ -78,17 +73,12 @@
       role = r;
       document.querySelectorAll('.portal-pick button').forEach(b => b.classList.toggle('on', b.dataset.role === r));
       $('#userLabel').textContent = r === 'librarian' ? 'Username' : 'Member ID or email';
-      $('#username').placeholder = r === 'librarian' ? 'e.g. librarian' : 'e.g. M001';
+      $('#username').placeholder = r === 'librarian' ? '' : 'e.g. M001';
       $('#loginBtn').textContent = `Sign in as ${r}`;
       $('#loginError').classList.remove('show');
     }
 
     document.querySelectorAll('.portal-pick button').forEach(b => b.onclick = () => { pick(b.dataset.role); $('#username').focus(); });
-    document.querySelectorAll('[data-fill]').forEach(b => b.onclick = () => {
-      pick(b.dataset.fill);
-      $('#username').value = b.dataset.u;
-      $('#password').value = b.dataset.p;
-    });
 
     $('#loginForm').onsubmit = async e => {
       e.preventDefault();
