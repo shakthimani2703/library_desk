@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="side">
+      <div class="side__brand">
+        <span class="side__mark">L</span>
+        <div>
+          <p class="side__name">Library Desk</p>
+          <p class="side__sub">Librarian console</p>
+        </div>
+      </div>
+
+      <nav class="side__nav" id="nav">
+        <a href="#dashboard" data-route="dashboard">
+          <svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"/></svg>
+          Dashboard
+        </a>
+        <a href="#requests" data-route="requests">
+          <svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4zM8 9h8M8 12h5"/></svg>
+          Requests <span class="navbadge" id="reqBadge" hidden></span>
+        </a>
+        <a href="#lending" data-route="lending">
+          <svg viewBox="0 0 24 24"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/></svg>
+          Issue &amp; return
+        </a>
+        <a href="#books" data-route="books">
+          <svg viewBox="0 0 24 24"><path d="M5 4h4v16H5zM10 4h4v16h-4zM15.5 5.2l3.8-1 3.7 15.4-3.8 1z"/></svg>
+          Books
+        </a>
+        <a href="#borrowers" data-route="borrowers">
+          <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.8a3.4 3.4 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.5 3.5 5.2"/></svg>
+          Borrowers
+        </a>
+        <a href="#reports" data-route="reports">
+          <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7"/></svg>
+          Reports
+        </a>
+      </nav>
+
+      <div class="side__foot">
+        <div class="whoami">
+          <span class="whoami__avatar" id="meInitial">·</span>
+          <div><p class="whoami__name" id="meName">…</p><p class="whoami__role">Librarian</p></div>
+        </div>
+        <button class="btn btn--sm side__logout" data-act="logout">Sign out</button>
+        <button class="linkbtn" data-act="reset-data">Reset to sample data</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="pagebar">
+        <div>
+          <h1 id="pageTitle">Dashboard</h1>
+          <p id="pageSub" class="pagebar__sub"></p>
+        </div>
+        <div class="pagebar__actions" id="pageActions"></div>
+      </header>
+      <div id="view" class="view"><p class="panel__empty">Loading…</p></div>
+    </main>
+  </div>
+
+  <dialog id="modal" class="modal"></dialog>
+  <dialog id="drawer" class="drawer"></dialog>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script src="common.js"></script>
+  <script src="librarian.js"></script>
+</body>
+</html>

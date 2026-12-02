@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="reader">
+  <div class="app">
+    <aside class="side">
+      <div class="side__brand">
+        <span class="side__mark">L</span>
+        <div>
+          <p class="side__name">Library Desk</p>
+          <p class="side__sub">Borrower portal</p>
+        </div>
+      </div>
+
+      <nav class="side__nav" id="nav">
+        <a href="#browse" data-route="browse">
+          <svg viewBox="0 0 24 24"><path d="M5 4h4v16H5zM10 4h4v16h-4zM15.5 5.2l3.8-1 3.7 15.4-3.8 1z"/></svg>
+          Browse books
+        </a>
+        <a href="#mine" data-route="mine">
+          <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+          My books <span class="navbadge" id="mineBadge" hidden></span>
+        </a>
+        <a href="#account" data-route="account">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-3.6 3.4-5.5 7-5.5s6.4 1.9 7 5.5"/></svg>
+          My account
+        </a>
+      </nav>
+
+      <div class="side__foot">
+        <div class="whoami">
+          <span class="whoami__avatar" id="meInitial">·</span>
+          <div><p class="whoami__name" id="meName">…</p><p class="whoami__role mono" id="meId"></p></div>
+        </div>
+        <button class="btn btn--sm side__logout" data-act="logout">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="pagebar">
+        <div>
+          <h1 id="pageTitle">Browse books</h1>
+          <p id="pageSub" class="pagebar__sub"></p>
+        </div>
+        <div class="pagebar__actions" id="pageActions"></div>
+      </header>
+      <div id="view" class="view"><p class="panel__empty">Loading…</p></div>
+    </main>
+  </div>
+
+  <dialog id="modal" class="modal"></dialog>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script src="common.js"></script>
+  <script src="borrower.js"></script>
+</body>
+</html>
