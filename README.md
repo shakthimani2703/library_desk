@@ -11,8 +11,8 @@ A library management website with a **C++ backend**, a **SQLite database**, and 
 
 | Portal | ID | Password |
 |---|---|---|
-| Librarian | `librarian` | `library123` |
-| Borrower | `M001` … `M006` (or their email) | `reader123` |
+| Borrower | `M001` … `M006` (or their email) | the password you set in `SAMPLE_BORROWER_PASS` |
+| Librarian | `librarian` (or your `LIBRARIAN_USER`) | the password you set in `LIBRARIAN_PASS` — never written in this repo |
 
 ---
 
@@ -125,7 +125,8 @@ git push -u origin main
    - **Region:** whichever is closest to you (Singapore is closest to India)
    - **Instance Type:** **Free**
 5. Under **Environment Variables**, click **Add Environment Variable**:
-   - `LIBRARIAN_PASS` = a password of your choice (this replaces `library123` so strangers can't log in as librarian)
+   - `LIBRARIAN_PASS` = a password of your choice. **Set this.** It's the only way to sign in as librarian; it is not stored anywhere in the code. (If you forget to set it, the server makes a random password and prints it in Render's **Logs** tab, but it changes on every restart.)
+   - `SAMPLE_BORROWER_PASS` = the password for the sample borrowers `M001`–`M006`. (If not set, a random one is printed in the **Logs** tab.)
    - *(optional)* `LIBRARIAN_USER` = a different librarian username
    - *(optional)* `TZ` = your time zone, e.g. `Asia/Kolkata` (already the default)
 6. Open **Advanced** and set **Health Check Path** to `/healthz`.
@@ -154,14 +155,14 @@ Change a file → upload it to GitHub again (or `git push`). Render notices and 
 | Render says "no Dockerfile found" | The files are inside a sub-folder on GitHub. `Dockerfile` must be at the top of the repo. Re-upload the *contents* of the folder. |
 | Build fails with `fatal error: ... No such file` | A folder didn't upload. Check `src/`, `public/` and `third_party/` all appear on GitHub with their files. |
 | Site shows "Service Unavailable" for a minute | It's waking up from sleep — wait and refresh. |
-| Can't sign in as librarian | If you set `LIBRARIAN_PASS`, use that password instead of `library123`. |
+| Can't sign in as librarian | Use the password in your `LIBRARIAN_PASS` setting (Render → your service → **Environment**). Not set? Check the **Logs** tab for the temporary password. |
 | Everything I added disappeared | Expected on the free plan (see above). Use **Reset to sample data** to start a clean demo. |
 
 ---
 
 ## Presentation demo (about 3 minutes)
 1. **Login page** — point out the two portals.
-2. **Borrower (`M001` / `reader123`)** → *Browse books*: filter by **Available / Not available**, search, then **Request** an available book. Show *My books*: the pending request and the due-date countdown on a borrowed book.
+2. **Borrower (`M001`)** → *Browse books*: filter by **Available / Not available**, search, then **Request** an available book. Show *My books*: the pending request and the due-date countdown on a borrowed book.
 3. **Sign out → Librarian** → the dashboard shows the new request, overdue count, and books due soonest.
 4. **Requests → Approve**: pick **2 weeks** as the due date. Show the toast and the loan appearing under *Issue & return*.
 5. Click a borrower's name → the **details drawer**: phone, email, books they hold with due dates, history. Use **Due date** to extend a loan.
