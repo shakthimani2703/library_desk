@@ -79,7 +79,8 @@ inline void logActivity(Database& db, const std::string& type, const std::string
   db.run("DELETE FROM activity WHERE id NOT IN (SELECT id FROM activity ORDER BY id DESC LIMIT 100)");
 }
 
-// Make sure a librarian account exists. LIBRARIAN_USER / LIBRARIAN_PASS env vars override the default.
+// Make sure a librarian account exists. LIBRARIAN_USER / LIBRARIAN_PASS env vars set the login;
+// without LIBRARIAN_PASS a random password is generated and printed to the server log.
 inline void ensureLibrarian(Database& db) {
   const char* envUser = std::getenv("LIBRARIAN_USER");
   const char* envPass = std::getenv("LIBRARIAN_PASS");
@@ -89,9 +90,13 @@ inline void ensureLibrarian(Database& db) {
            "ON CONFLICT(username) DO UPDATE SET password = excluded.password",
            {user, hashPassword(envPass)});
   } else if (db.scalar("SELECT COUNT(*) FROM librarians") == 0) {
+    // No LIBRARIAN_PASS set: make a random one-off password instead of a guessable default.
+    // It is printed only to the server log, which only the site owner can see.
+    std::string pass = randomHex(6);
     db.run("INSERT INTO librarians (username, name, password) VALUES (?, 'Head Librarian', ?)",
-           {user, hashPassword("library123")});
-    std::cout << "Created default librarian login: " << user << " / library123\n";
+           {user, hashPassword(pass)});
+    std::cout << "\n*** LIBRARIAN_PASS is not set. Temporary librarian login: " << user << " / " << pass << "\n"
+              << "*** Set LIBRARIAN_PASS to choose your own password (it changes on every fresh start otherwise).\n" << std::endl;
   }
 }
 
@@ -120,8 +125,13 @@ inline void seedSampleData(Database& db) {
       db.run("INSERT INTO books VALUES (?, ?, ?, ?, ?, ?)",
              {std::string(id), std::string(title), std::string(author), std::string(cat), (long long)total, ago(60)});
 
-    // Every sample borrower signs in with their ID and the password "reader123".
-    const std::string pw = hashPassword("reader123");
+    // Every sample borrower signs in with their ID and the password in SAMPLE_BORROWER_PASS.
+    // Not set? A random one is made and printed to the server log (only the site owner sees it).
+    const char* envBp = std::getenv("SAMPLE_BORROWER_PASS");
+    std::string plain = envBp && *envBp ? envBp : randomHex(6);
+    if (!(envBp && *envBp))
+      std::cout << "*** SAMPLE_BORROWER_PASS is not set. Sample borrowers M001-M006 sign in with: " << plain << std::endl;
+    const std::string pw = hashPassword(plain);
     const std::tuple<const char*, const char*, const char*, const char*> people[] = {
       {"M001", "Priya Raman", "98400 11223", "priya.r@example.com"},
       {"M002", "Arjun Kumar", "98400 44556", "arjun.k@example.com"},
